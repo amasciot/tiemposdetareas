@@ -1,0 +1,347 @@
+/* Estilos generales */
+body {
+  background-color: #2C2F33;
+  color: #FFFFFF;
+  font-family: "Whitney", "Helvetica Neue", Arial, sans-serif;
+}
+
+.wrapper {
+  display: flex;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+/* ================================================================= */
+/* BARRA LATERAL INMUTABLE - SOLO ELIMINAR COMPORTAMIENTO DE OCULTAR */
+/* ================================================================= */
+aside {
+  padding-top: 40px;
+  flex-basis: 250px; /* Ancho fijo */
+  min-width: 250px; /* Mínimo igual al ancho */
+  background: #23272A;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+/* ELIMINAR COMPORTAMIENTO DE OCULTAR */
+/* aside.hidden {
+  flex-basis: 0;
+  height: 0;
+  padding-top: 0;
+} */
+
+/* ELIMINAR BOTÓN TOGGLE YA QUE NO SE USA */
+/* #toggle-button { ... } */
+
+/* Estilos para botones generales */
+button {
+  background-color: #7289DA;
+  color: #FFFFFF;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 5px;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #677bc4;
+}
+
+/* Estilos para el contenido principal */
+main {
+  flex-grow: 1;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Estilos para contenedores y grids */
+.grid-container, .contenedor-tablas {
+  display: grid;
+  gap: 15px;
+}
+
+.card, .grid-item, .contenedor-item {
+  background: linear-gradient(180deg, rgb(130, 138, 148) 0%, rgba(84, 94, 114, 0.297) 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: top;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(94, 130, 136, 0.692);
+}
+
+.grid-item:hover, .contenedor-item:hover {
+  box-shadow: 0px 4px 6px rgba(30, 84, 231, 0.842);
+}
+
+/* Estilos para títulos y textos */
+h2 {
+  border-bottom: 1px solid #7289DA;
+  padding-left: 3px;
+}
+
+.cardtitle {
+  font-size: 2em;
+  font-weight: bold;
+  color: white;
+  margin: 20px 0;
+  text-align: left;
+}
+
+p {
+  padding: 1px;
+  margin: 1px;
+}
+
+/* Estilos para detalles y resúmenes */
+details {
+  margin: 10px 0;
+  background-color: #23272A;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #7289DA;
+  list-style: none;
+}
+
+summary::before {
+  content: '📘';
+  margin-right: 10px;
+}
+
+details[open] summary::before {
+  content: '📖';
+}
+
+/* --- Tablas modernas --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+th, td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+th {
+  background: #1976d2;
+  color: #fff;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+tr:nth-child(even) {
+  background: #f5f7fa;
+}
+tr.resaltado-poste {
+  background: #fffbe6 !important;
+  border-left: 5px solid #ffb300;
+}
+
+/* --- Botones modernos --- */
+button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 0.5rem 0;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(25,118,210,0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+button:hover {
+  background: #1565c0;
+  box-shadow: 0 2px 8px rgba(25,118,210,0.15);
+}
+
+/* --- Badges de estado --- */
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.7em;
+  border-radius: 12px;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: #fff;
+  margin-right: 0.3em;
+}
+.badge-pending { background: #ff9800; }
+.badge-enroute { background: #1976d2; }
+.badge-started { background: #43a047; }
+.badge-suspended { background: #bdbdbd; }
+.badge-completed { background: #388e3c; }
+
+/* --- Tipografía y layout --- */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f0f2f5;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+h1, h2, h3 {
+  color: #1976d2;
+  margin-top: 1.5rem;
+}
+
+/* --- Responsive tablas --- */
+.table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  th, td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.95rem;
+  }
+  table {
+    font-size: 0.95rem;
+  }
+}
+
+/* --- Tooltips --- */
+[data-tooltip] {
+  position: relative;
+  cursor: pointer;
+}
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: 120%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 0.4em 0.8em;
+  border-radius: 4px;
+  white-space: pre;
+  font-size: 0.95em;
+  z-index: 10;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Estilos para enlaces */
+.link {
+  color: #00aff4;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.link:hover {
+  color: #0088cc;
+  text-decoration: underline;
+}
+
+.link:active {
+  color: #00314f;
+}
+
+.link:focus {
+  outline: 2px solid #7289da;
+  outline-offset: 2px;
+}
+
+.link:visited {
+  color: #161618;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* Estilos para el menú desplegable */
+select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 5px;
+  border-radius: 5px;
+  background-color: #2C2F33;
+  color: #FFFFFF;
+  border: 1px solid #7289DA;
+}
+
+select option {
+  padding: 5px;
+}
+
+/* Estilos para el popup */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #2C2F33;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.spinner-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spinner-container p {
+    color: white;
+    margin-top: 15px;
+    font-size: 16px;
+}

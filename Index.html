@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Consultas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+    <div id="spinner-container" class="spinner-container">
+         <div class="loader"></div>
+         <p>Consultando tareas, por favor espera...</p>
+    </div>
+    <div class="wrapper" name="contenedorGral">
+        <button id="toggle-button">≡</button>
+
+
+        <main>
+            <div class="grid-container" name="grid-tablas">
+                
+                <! -- Aca se cargan las tarjetas, o el resultado de cada 
+                una de las consultas hechas con los botones del menu (aside) -->
+            </div>
+            <!-- Sección: llamada manual directa a consultaHistorico(ID, Property) -->
+            <section id="manual-consulta" style="margin: 16px; padding: 12px; border: 1px solid #eee; border-radius:6px; background:#fff;">
+                <h3 style="margin-top:0">Consulta manual (consultaHistorico)</h3>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <label for="consulta_id" style="min-width:90px;">ID (recurso):</label>
+                    <input id="consulta_id" type="text" placeholder="Ej: 1000-1015" style="padding:6px;border-radius:4px;border:1px solid #ccc;">
+                    <label for="consulta_prop" style="min-width:70px;">XA_WorkSubType:</label>
+                    <input id="consulta_prop" type="text" placeholder="Ej: 451, 4009, etc." style="padding:6px;border-radius:4px;border:1px solid #ccc;">
+                    <small style="margin-left:8px;color:#666">Para tiempo: <code>timeOfWork</code>, <code>cdur</code>, <code>startTime</code>, <code>endTime</code></small>
+                    <label for="consulta_status" style="min-width:70px;">Status:</label>
+                    <select id="consulta_status" style="padding:6px;border-radius:4px;border:1px solid #ccc;">
+                        <option value="">Todos</option>
+                        <option value="pending">Pending</option>
+                        <option value="enroute">Enroute</option>
+                        <option value="started">Started</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="completed">Completed</option>
+                        <option value="canceled">Canceled</option>
+                    </select>
+                    <button id="btn-ejecutar-historico" type="button" style="padding:8px 12px;border-radius:4px;background:#1976d2;color:#fff;border:none;cursor:pointer;">Ejecutar histórico</button>
+                </div>
+                <div id="manual-result" style="margin-top:12px;color:#333"></div>
+                <button id="btn-exportar-csv" type="button" style="padding:8px 12px;border-radius:4px;background:#28a745;color:#fff;border:none;cursor:pointer;margin-top:12px;display:none;">
+                    Exportar a CSV
+                </button>
+                <button id="btn-inspect-detalle" type="button" style="padding:8px 12px;border-radius:4px;background:#ffc107;color:#000;border:none;cursor:pointer;margin-top:12px;margin-left:8px;">
+                    Inspeccionar detalle actividad
+                </button>
+            </section>
+            <div class="grid-container" name="contenedor-tablas">  
+               <! -- Aca se cargan las tarjetas, o el resultado de cada 
+               una de las consultas hechas con los botones del menu (aside) -->
+           </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let toggleButton = document.getElementById('toggle-button');
+        let sidebar = document.getElementById('sidebar');
+        
+        
+        toggleButton.addEventListener('click', () => {
+        // Alterna la clase 'hidden' al hacer clic
+        sidebar.classList.toggle('hidden'); 
+        // Verifica el contenido actual del botón y cambia el ícono
+        });
+    });
+
+
+   
+  
+
+
+    
+</script>
+<script src="js/credenciales.js"></script>
+<!-- SCRIPT DE TIPIFICACIONES. INICIA CON EL DOM. -->
+<script src="js/tipificaciones.js"></script>
+<!-- SCRIPT DE CONSULTAS. INICIA CON EL DOM. -->
+<script src="js/consultas.js"></script>
+<!-- SCRIPT DE TABLAS. INICIA CON EL DOM. -->
+
+<script src="js/Nueva.js"></script>
+<script>
+
+// Función para abrir el pop-up
+function openPopup() {
+    let popup = document.querySelector('.popup');
+    if (popup) {
+        popup.style.display = 'block';
+    }
+    
+}
+
+// Función para cerrar el pop-up
+function closePopup() {
+    let popup = document.querySelector('.popup');
+    if (popup) {
+        popup.style.display = 'none';
+    }
+    
+}
+</script>
+
+<!-- Script que define consultaHistorico y utilidades -->
+<script src="js/consultaDobalo.js"></script>
+<!-- UI que llama a consultaHistorico desde inputs manuales -->
+<script src="js/consulta_ui.js"></script>
+
+
+
+
+</body>
+
+</html>
